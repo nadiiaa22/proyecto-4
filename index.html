@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mineros Enanos</title>
+
+    <style>
+
+        body{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            display:flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: rgb(99, 175, 180);
+            padding:20px;
+        }
+
+        .game-container{
+           
+            background-color: rgb(192, 216, 107);
+            padding:10px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 5px rgb(66, 56, 0);
+            text-align: ;
+            margin-bottom: 20px;
+            width:300px;
+        }
+      
+        .mine-button{
+            background-color: rgb(142, 94, 255);
+            border: 2px black color(srgb red green blue);
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor:pointer;
+            transition: transform 0.15s;
+           
+        }
+
+        .mine-button:hover{
+            transform: scale(1.05);
+        }
+
+        .mine-button:active{
+           transform: scale(0.9);
+        }
+
+        .stats{
+           
+        }
+
+        .progress-bar{
+            background-color: grey;
+            border: 2px black solid;
+            border-radius: 10px;
+            align-items:start;
+            width:300px;
+            height: 30px;
+            margin;
+            overflow: hidden;
+           
+        }
+
+        .progress-fill{
+            background-color: rgb(251, 213, 0);
+            width:0%;
+            height:100%
+        }
+
+        .descripcion{
+            font-size: 0.6rem;
+        }
+
+      
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Maria de juana</h1>
+        <button class="mine-button" onclick="vendermaria()">
+            <strong>Vender</strong>
+        </button>
+        <div class="stats">
+            <p>Venta: <span id="maria">0</span> / <span id="maxStore">100</span></p>
+            <div class="progress-bar">
+                <div id="progressfill" class ="progress-fill" style = "width: 0%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <h3>Mejoras de almacen</h3>
+        <div class="upgrades">
+            <div class="upgrade">
+                <h5>Almacen</h5>
+                <p>Nivel: <span id="nivelAlmacen">0</span> </p>
+                <p class="descripcion">Cada almacén acumula 100 unidades más</p>
+                <button class="botonmejora" onclick="compraAlm()"> <strong>Compra Almacén</strong>
+                </button>
+            </div>
+            <div class="upgrade">
+                <h5>Camellos</h5>
+                <p>Nivel: <span id="nivelMinero">0</span> </p>
+                <p class="descripcion">Cada camello vende 1 chivato por segundo</p>
+                <button class="botonmejora" onclick="compraMin()"> <strong>Contrata Camello</strong> </button>
+            </div>
+        </div>
+    </div>
+    
+   
+    <script>
+
+        //VARIABLES GENERALES
+       // Andres, esto es una mierda
+        let droga = 0
+        let almaceninicial = 100
+        let progresobarra = 0
+        //VARIABLES ALMACEN
+        let nivelAlm = 0
+        let costeBaseAlm = 20
+        let costeAlm = costeBaseAlm
+        let maxStorage = almaceninicial
+    
+
+        //VARIABLES TRABAJADORES
+        
+        
+
+        function vendermaria(){
+        
+        if(droga < maxStorage)
+        { 
+            droga = droga + 1
+            progresobarra = droga/maxStorage * 100
+        }
+        update()
+        
+        }
+
+        function update()
+        {
+            document.getElementById("maria").innerText = droga 
+            document.getElementById("maxStore").innerText = maxStorage
+              document.getElementById("nivelAlmacen").innerText = nivelAlm
+            document.getElementById ("progressfill").style.width = progresobarra + "%"
+        }
+         function compraAlm()
+        {
+            if(droga > costeAlm)
+            {
+                nivelAlm++
+                droga -= costeAlm
+                costeAlm = nivelAlm*costeBaseAlm
+                maxStorage = (nivelAlm+1) * 100
+                update()
+            }
+        }
+    </script>
+    
+</body>
+</html>
